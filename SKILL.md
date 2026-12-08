@@ -1,10 +1,10 @@
 ---
-name: cdhd2s-pn
-description: 高创（Servotronix）CDHD2S-PN 伺服驱动器 PROFINET 应用知识库。覆盖 ServoStudio 2 参数配置与调试、PROFINET 报文（111/750/3/102/105/900/910/920）、S7-1200/S7-1500 通过 FB284 SinaPos、FB287 SinaParaS 或工艺对象（TO）控制该驱动器、EPOS 定位、回零与限位、增益调试、固件升级、第二编码器全闭环、龙门/模态轴/电子齿轮凸轮、闭环力控、力矩限幅、OFF1/2/3 停车、MeasuringInput/OutputCam、探针、位置比较输出、参数号与 PZD 映射。也包括用 TIA Portal V21 脚本新建带高创驱动的完整工程（S7-1200 G2、报文 111+SinaPos 或报文 105+位置轴工艺对象+MC 指令、KTP900 或 MTP Unified 触摸屏、按钮事件脚本、下载）、SinaPos 与 MC 指令注入、GSDML 默认报文（UsedInSubslots）改造、V90 改用 GSD 报文 111、105/IRT 与 RT 编译冲突。当用户询问 CDHD2S-PN、高创驱动器、ServoStudio、S7 报文 111/105、SinaPos、EPOS、工艺对象、MC_Power/MC_MoveJog、PNUM、驱动器参数配置或新建博途工程时使用。
+name: cdhd2s-pn-rs
+description: 高创（Servotronix）CDHD2S-PN-RS 伺服驱动器 PROFINET 应用知识库。覆盖 ServoStudio 2 参数配置与调试、PROFINET 报文（111/750/3/102/105/900/910/920）、S7-1200/S7-1500 通过 FB284 SinaPos、FB287 SinaParaS 或工艺对象（TO）控制该驱动器、EPOS 定位、回零与限位、增益调试、固件升级、第二编码器全闭环、龙门/模态轴/电子齿轮凸轮、闭环力控、力矩限幅、OFF1/2/3 停车、MeasuringInput/OutputCam、探针、位置比较输出、参数号与 PZD 映射。也包括用 TIA Portal V21 脚本新建带高创驱动的完整工程（S7-1200 G2、报文 111+SinaPos 或报文 105+位置轴工艺对象+MC 指令、KTP900 或 MTP Unified 触摸屏、按钮事件脚本、下载）、SinaPos 与 MC 指令注入、GSDML 默认报文（UsedInSubslots）改造、V90 改用 GSD 报文 111、105/IRT 与 RT 编译冲突。当用户询问 CDHD2S-PN-RS、高创驱动器、ServoStudio、S7 报文 111/105、SinaPos、EPOS、工艺对象、MC_Power/MC_MoveJog、PNUM、驱动器参数配置或新建博途工程时使用。
 agent_created: true
 ---
 
-# CDHD2S-PN 应用知识库
+# CDHD2S-PN-RS 应用知识库
 
 本 skill 收录了：
 - 01~04 四份手册专题笔记（对高创 S01 系列应用手册的整理摘要）；
@@ -13,7 +13,7 @@ agent_created: true
 
 本公开版不包含原厂应用手册全文（`manuals/`）和真实工程参数解析（05 号笔记），版权归原厂。笔记里出现的 `manuals/S01xxx.md` 和 05 号笔记引用，需使用者自备原厂 PDF 核对。
 
-适用范围：S7-1200 / S7-1500（含 T 系列）通过 PROFINET 控制 CDHD2S-PN，驱动器侧用 ServoStudio 2 配置，并配 Unified MTP1000 或 Basic KTP900 触摸屏。
+适用范围：S7-1200 / S7-1500（含 T 系列）通过 PROFINET 控制 CDHD2S-PN-RS，驱动器侧用 ServoStudio 2 配置，并配 Unified MTP1000 或 Basic KTP900 触摸屏。
 
 ## 使用流程
 

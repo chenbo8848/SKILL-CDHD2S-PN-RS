@@ -1,8 +1,8 @@
-# SKILL-CDHD2S-PN
+# SKILL-CDHD2S-PN-RS
 
 给 AI agent 用的技能（skill），内容分两部分：
 
-1. **高创（Servotronix）CDHD2S-PN 伺服驱动器的 PROFINET 应用知识**：ServoStudio 2 调试、报文 111/105/102/3/750/900/910/920、FB284 SinaPos、FB287 SinaParaS、工艺对象（TO）、回零与限位、停车功能等，整理自高创 S01 系列应用手册。
+1. **高创（Servotronix）CDHD2S-PN-RS 伺服驱动器的 PROFINET 应用知识**：ServoStudio 2 调试、报文 111/105/102/3/750/900/910/920、FB284 SinaPos、FB287 SinaParaS、工艺对象（TO）、回零与限位、停车功能等，整理自高创 S01 系列应用手册。
 2. **用 TIA Portal V21 + MCP 自动新建博途工程的实测流程**：从建工程、加设备、组网、写 PLC 程序、做触摸屏画面，到编译和下载，每一步的调用参数、已知的坑和必须手动做的项。
 
 技能入口是 [SKILL.md](SKILL.md)，采用通用的 Agent Skills 格式（文件头有 `name` 和 `description`），可用于 Kiro、Claude Code、WorkBuddy、DeepSeek Harness 等客户端。
@@ -80,7 +80,7 @@
 **方式 1：用 git（以后好更新）**
 
 ```powershell
-git clone https://github.com/chenbo8848/SKILL-CDHD2S-PN.git "$env:USERPROFILE\.kiro\skills\cdhd2s-pn"
+git clone https://github.com/chenbo8848/SKILL-CDHD2S-PN-RS.git "$env:USERPROFILE\.kiro\skills\cdhd2s-pn-rs"
 ```
 
 把引号里的目标路径换成你用的客户端对应的位置（见第 2 步的表）。
@@ -88,29 +88,29 @@ git clone https://github.com/chenbo8848/SKILL-CDHD2S-PN.git "$env:USERPROFILE\.k
 **方式 2：不用 git，下载压缩包**
 
 ```powershell
-$dst = "$env:USERPROFILE\.kiro\skills\cdhd2s-pn"   # 换成你的客户端对应的位置
-$zip = "$env:TEMP\skill-cdhd2s-pn.zip"
-Invoke-WebRequest https://github.com/chenbo8848/SKILL-CDHD2S-PN/archive/refs/heads/main.zip -OutFile $zip
-Expand-Archive $zip "$env:TEMP\skill-cdhd2s-pn" -Force
+$dst = "$env:USERPROFILE\.kiro\skills\cdhd2s-pn-rs"   # 换成你的客户端对应的位置
+$zip = "$env:TEMP\skill-cdhd2s-pn-rs.zip"
+Invoke-WebRequest https://github.com/chenbo8848/SKILL-CDHD2S-PN-RS/archive/refs/heads/main.zip -OutFile $zip
+Expand-Archive $zip "$env:TEMP\skill-cdhd2s-pn-rs" -Force
 New-Item -ItemType Directory -Force (Split-Path $dst) | Out-Null
-Move-Item "$env:TEMP\skill-cdhd2s-pn\SKILL-CDHD2S-PN-main" $dst
+Move-Item "$env:TEMP\skill-cdhd2s-pn-rs\SKILL-CDHD2S-PN-RS-main" $dst
 ```
 
-也可以在网页上点 Code → Download ZIP，或从 [Releases](https://github.com/chenbo8848/SKILL-CDHD2S-PN/releases) 下载指定版本。解压出来的文件夹叫 `SKILL-CDHD2S-PN-main` 或 `SKILL-CDHD2S-PN-1.0.x`，**要改名为 `cdhd2s-pn`**。
+也可以在网页上点 Code → Download ZIP，或从 [Releases](https://github.com/chenbo8848/SKILL-CDHD2S-PN-RS/releases) 下载指定版本。解压出来的文件夹叫 `SKILL-CDHD2S-PN-RS-main` 或 `SKILL-CDHD2S-PN-RS-1.0.x`，**要改名为 `cdhd2s-pn-rs`**。
 
 ### 第 2 步：放到客户端的技能目录
 
-最终结构必须是 `<技能根目录>\cdhd2s-pn\SKILL.md`，中间不要再多一层文件夹。
+最终结构必须是 `<技能根目录>\cdhd2s-pn-rs\SKILL.md`，中间不要再多一层文件夹。
 
 | 客户端 | 技能目录 | 作用范围 |
 |---|---|---|
-| Kiro | `%USERPROFILE%\.kiro\skills\cdhd2s-pn\` | 所有工作区 |
-| Kiro | `<工作区>\.kiro\skills\cdhd2s-pn\` | 只在该工作区 |
-| Claude Code | `%USERPROFILE%\.claude\skills\cdhd2s-pn\` | 所有项目 |
-| WorkBuddy | `%USERPROFILE%\.workbuddy\skills\cdhd2s-pn\` | 所有项目 |
-| WorkBuddy | `<项目>\.workbuddy\skills\cdhd2s-pn\` | 只在该项目 |
-| DeepSeek Harness（dsh） | `%USERPROFILE%\.agents\skills\cdhd2s-pn\` | 所有项目 |
-| DeepSeek Harness（dsh） | `<项目>\.agents\skills\cdhd2s-pn\` | 只在该项目 |
+| Kiro | `%USERPROFILE%\.kiro\skills\cdhd2s-pn-rs\` | 所有工作区 |
+| Kiro | `<工作区>\.kiro\skills\cdhd2s-pn-rs\` | 只在该工作区 |
+| Claude Code | `%USERPROFILE%\.claude\skills\cdhd2s-pn-rs\` | 所有项目 |
+| WorkBuddy | `%USERPROFILE%\.workbuddy\skills\cdhd2s-pn-rs\` | 所有项目 |
+| WorkBuddy | `<项目>\.workbuddy\skills\cdhd2s-pn-rs\` | 只在该项目 |
+| DeepSeek Harness（dsh） | `%USERPROFILE%\.agents\skills\cdhd2s-pn-rs\` | 所有项目 |
+| DeepSeek Harness（dsh） | `<项目>\.agents\skills\cdhd2s-pn-rs\` | 只在该项目 |
 | 豆包电脑版 | 没有技能目录，见下文 | — |
 
 `%USERPROFILE%\.agents\skills\` 是多个客户端共用的目录，dsh 和 WorkBuddy 都会读取它，装在这里可以几个客户端共用一份。
@@ -129,21 +129,21 @@ Move-Item "$env:TEMP\skill-cdhd2s-pn\SKILL-CDHD2S-PN-main" $dst
 **WorkBuddy**
 
 1. 把整个文件夹放到上表的位置。
-2. 重启 WorkBuddy，在左侧“技能”里能看到 `cdhd2s-pn`。
+2. 重启 WorkBuddy，在左侧“技能”里能看到 `cdhd2s-pn-rs`。
 3. WorkBuddy 也支持把 `SKILL.md` 拖进输入框导入，但这种方式只导入入口文件，读不到 `references/` 和 `assets/`，所以推荐用文件夹方式。
 
 **DeepSeek**
 
 - DeepSeek 网页版和 App 不支持安装技能。要用 DeepSeek 开源的 Agent 框架 **DeepSeek Harness**（命令行 `dsh`），它直接读取标准 SKILL.md 格式，本技能不用改。
 - dsh 只识别技能根目录下的直接子目录，嵌套两层的不会被发现。
-- 装好后重启 dsh，在命令面板输入 `/`，技能列表里出现 `cdhd2s-pn` 就说明装好了。
+- 装好后重启 dsh，在命令面板输入 `/`，技能列表里出现 `cdhd2s-pn-rs` 就说明装好了。
 
 **豆包**
 
 豆包没有公开的技能目录，只能在**豆包电脑版**里手动创建（网页版不能可靠地创建）：
 
 1. 下载并登录豆包电脑版：https://www.doubao.com/download/desktop
-2. 打开左侧“技能”（部分版本在 头像 → 设置 → 技能中心），点“创建技能”，名称填 `cdhd2s-pn`。
+2. 打开左侧“技能”（部分版本在 头像 → 设置 → 技能中心），点“创建技能”，名称填 `cdhd2s-pn-rs`。
 3. 打开本仓库的 [SKILL.md](SKILL.md)，把**全部内容**复制粘贴为技能正文，保存。自定义技能可能需要豆包的付费版本。
 
 限制：
@@ -159,9 +159,9 @@ Move-Item "$env:TEMP\skill-cdhd2s-pn\SKILL-CDHD2S-PN-main" $dst
 
 新开一个会话，问一个只有本技能能答好的问题，例如：
 
-> CDHD2S-PN 用报文 111 和 SinaPos 时，ModePos 的 1、2、4 分别是什么意思？回零时 ExecuteMode 要怎么给？
+> CDHD2S-PN-RS 用报文 111 和 SinaPos 时，ModePos 的 1、2、4 分别是什么意思？回零时 ExecuteMode 要怎么给？
 
-回答里应该提到“1=绝对定位、2=相对定位、4=主动回零，回零时 ExecuteMode 要保持 1”，并引用 `[S01030]` 这类手册编号。如果 agent 没有用到技能，在问题里直接点名：“用 cdhd2s-pn 技能回答……”。
+回答里应该提到“1=绝对定位、2=相对定位、4=主动回零，回零时 ExecuteMode 要保持 1”，并引用 `[S01030]` 这类手册编号。如果 agent 没有用到技能，在问题里直接点名：“用 cdhd2s-pn-rs 技能回答……”。
 
 ---
 
@@ -207,7 +207,7 @@ Move-Item "$env:TEMP\skill-cdhd2s-pn\SKILL-CDHD2S-PN-main" $dst
 
 **问答**
 
-- “CDHD2S-PN 的限位接驱动器和接 PLC 两种接法，回零类型分别选几？”
+- “CDHD2S-PN-RS 的限位接驱动器和接 PLC 两种接法，回零类型分别选几？”
 - “FB287 SinaParaS 读 P10768 要怎么给引脚？”
 - “S7-1200 G2 能不能用报文 105 加工艺对象控制高创驱动？要注意什么？”
 - “导入 SinaPos 背景 DB 时报 Dependent object 'SinaPos' not found，怎么办？”
@@ -230,14 +230,15 @@ Move-Item "$env:TEMP\skill-cdhd2s-pn\SKILL-CDHD2S-PN-main" $dst
 ## 更新与卸载
 
 - **更新**：用 git 装的，进入技能目录运行 `git pull`；用压缩包装的，删掉旧文件夹，按“安装”重新下载。更新后新开会话生效。
-- **卸载**：直接删除 `cdhd2s-pn` 文件夹。豆包里在技能中心删除对应技能。
+- **卸载**：直接删除 `cdhd2s-pn-rs` 文件夹。豆包里在技能中心删除对应技能。
+- **从 V1.0.2 及更早版本升级**：从 V1.0.3 起，仓库改名为 `SKILL-CDHD2S-PN-RS`，技能名改为 `cdhd2s-pn-rs`。请把原来的 `cdhd2s-pn` 文件夹改名为 `cdhd2s-pn-rs` 再更新，或者删掉旧文件夹重新安装。用 git 装的，旧的远程地址会被 GitHub 自动跳转，也可以运行 `git remote set-url origin https://github.com/chenbo8848/SKILL-CDHD2S-PN-RS.git` 改成新地址。豆包里需要删掉旧技能，再按新名称重新创建。
 
 ---
 
 ## 仓库结构
 
 ```
-cdhd2s-pn/
+cdhd2s-pn-rs/
 ├── SKILL.md                     技能入口：使用流程、问题→资料映射、手册速查、TIA V21 实测要点
 ├── references/
 │   ├── 00_总索引.md              资料地图、按控制方案速查
@@ -262,8 +263,8 @@ cdhd2s-pn/
 ## 常见问题
 
 **agent 没有用到技能**
-- 检查结构是不是 `<技能根目录>\cdhd2s-pn\SKILL.md`，常见错误是多套了一层 `SKILL-CDHD2S-PN-main`。
-- 新开会话再试；在问题里点名“用 cdhd2s-pn 技能”。
+- 检查结构是不是 `<技能根目录>\cdhd2s-pn-rs\SKILL.md`，常见错误是多套了一层 `SKILL-CDHD2S-PN-RS-main`。
+- 新开会话再试；在问题里点名“用 cdhd2s-pn-rs 技能”。
 
 **运行 assets 里的 .ps1 报“禁止运行脚本”**
 - 用 `powershell -NoProfile -ExecutionPolicy Bypass -File <脚本>` 运行，只对这一次生效，不改系统策略。
