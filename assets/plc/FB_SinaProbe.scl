@@ -1,0 +1,7 @@
+﻿FUNCTION_BLOCK "FB_SinaProbe"
+VAR
+    Inst : SinaPos;
+END_VAR
+BEGIN
+    #Inst();
+END_FUNCTION_BLOCK

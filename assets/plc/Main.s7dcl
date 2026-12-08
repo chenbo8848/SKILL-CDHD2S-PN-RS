@@ -1,0 +1,50 @@
+﻿{
+    S7_Optimized := "TRUE";
+    S7_PreferredLanguage := "LAD";
+    S7_Version := "0.1"
+}
+ORGANIZATION_BLOCK "Main"
+    { S7_Language := "LAD" }
+    NETWORK
+        RUNG wire#powerrail
+            "SinaPos_DB".SinaPos(
+                ModePos          := "DB_SinaPos_Io".ModePos,
+                EnableAxis       := "DB_SinaPos_Io".EnableAxis,
+                CancelTraversing := "DB_SinaPos_Io".CancelTraversing,
+                IntermediateStop := "DB_SinaPos_Io".IntermediateStop,
+                Positive         := "DB_SinaPos_Io".Positive,
+                Negative         := "DB_SinaPos_Io".Negative,
+                Jog1             := "DB_SinaPos_Io".Jog1,
+                Jog2             := "DB_SinaPos_Io".Jog2,
+                FlyRef           := "DB_SinaPos_Io".FlyRef,
+                AckError         := "DB_SinaPos_Io".AckError,
+                ExecuteMode      := "DB_SinaPos_Io".ExecuteMode,
+                Position         := "DB_SinaPos_Io".Position,
+                Velocity         := "DB_SinaPos_Io".Velocity,
+                OverV            := "DB_SinaPos_Io".OverV,
+                OverAcc          := "DB_SinaPos_Io".OverAcc,
+                OverDec          := "DB_SinaPos_Io".OverDec,
+                ConfigEPos       := "DB_SinaPos_Io".ConfigEPos,
+                HWIDSTW          := 265,
+                HWIDZSW          := 265,
+                AxisEnabled      => "DB_SinaPos_Io".AxisEnabled,
+                AxisPosOk        => "DB_SinaPos_Io".AxisPosOk,
+                AxisSpFixed      => "DB_SinaPos_Io".AxisSpFixed,
+                AxisRef          => "DB_SinaPos_Io".AxisRef,
+                AxisWarn         => "DB_SinaPos_Io".AxisWarn,
+                AxisError        => "DB_SinaPos_Io".AxisError,
+                Lockout          => "DB_SinaPos_Io".Lockout,
+                ActVelocity      => "DB_SinaPos_Io".ActVelocity,
+                ActPosition      => "DB_SinaPos_Io".ActPosition,
+                ActMode          => "DB_SinaPos_Io".ActMode,
+                EPosZSW1         => "DB_SinaPos_Io".EPosZSW1,
+                EPosZSW2         => "DB_SinaPos_Io".EPosZSW2,
+                ActWarn          => "DB_SinaPos_Io".ActWarn,
+                ActFault         => "DB_SinaPos_Io".ActFault,
+                Error            => "DB_SinaPos_Io".Error,
+                Status           => "DB_SinaPos_Io".Status,
+                DiagId           => "DB_SinaPos_Io".DiagId
+            )
+        END_RUNG
+    END_NETWORK
+END_ORGANIZATION_BLOCK

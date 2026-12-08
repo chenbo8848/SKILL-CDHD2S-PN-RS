@@ -1,0 +1,61 @@
+﻿{
+    S7_Optimized := "TRUE";
+    S7_PreferredLanguage := "LAD";
+    S7_Version := "0.1"
+}
+ORGANIZATION_BLOCK "Main"
+    { S7_Language := "LAD" }
+    NETWORK
+        RUNG wire#powerrail
+            "MC_Power_DB".MC_Power(
+                Axis      := "PositioningAxis_1",
+                Enable    := "DB_HMI".Enable,
+                StartMode := 1,
+                StopMode  := 0,
+                Status    => "DB_HMI".Power_Status,
+                Busy      => "DB_HMI".Power_Busy,
+                Error     => "DB_HMI".Power_Error,
+                ErrorID   => "DB_HMI".Power_ErrorID
+            )
+        END_RUNG
+    END_NETWORK
+    { S7_Language := "LAD" }
+    NETWORK
+        RUNG wire#powerrail
+            "MC_Reset_DB".MC_Reset(
+                Axis           := "PositioningAxis_1",
+                Execute        := "DB_HMI".Reset,
+                Restart        := FALSE,
+                Done           => "DB_HMI".Reset_Done,
+                Busy           => "DB_HMI".Reset_Busy,
+                CommandAborted => "DB_HMI".Reset_Aborted,
+                Error          => "DB_HMI".Reset_Error,
+                ErrorID        => "DB_HMI".Reset_ErrorID
+            )
+        END_RUNG
+    END_NETWORK
+    { S7_Language := "LAD" }
+    NETWORK
+        RUNG wire#powerrail
+            "MC_MoveJog_DB".MC_MoveJog(
+                Axis               := "PositioningAxis_1",
+                JogForward         := "DB_HMI".JogFwd,
+                JogBackward        := "DB_HMI".JogRev,
+                Velocity           := "DB_HMI".JogVelocity,
+                Acceleration       := -1.0,
+                Deceleration       := -1.0,
+                Jerk               := -1.0,
+                PositionControlled := TRUE,
+                InVelocity         => "DB_HMI".Jog_InVelocity,
+                Busy               => "DB_HMI".Jog_Busy,
+                CommandAborted     => "DB_HMI".Jog_Aborted,
+                Error              => "DB_HMI".Jog_Error,
+                ErrorID            => "DB_HMI".Jog_ErrorID
+            )
+        END_RUNG
+    END_NETWORK
+    { S7_Language := "SCL" }
+    NETWORK
+        "DB_HMI".ActPosition := LREAL_TO_REAL("PositioningAxis_1".ActualPosition);
+    END_NETWORK
+END_ORGANIZATION_BLOCK

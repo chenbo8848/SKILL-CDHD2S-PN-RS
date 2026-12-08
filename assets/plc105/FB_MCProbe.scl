@@ -1,0 +1,11 @@
+﻿FUNCTION_BLOCK "FB_MCProbe"
+VAR
+    P : MC_Power;
+    R : MC_Reset;
+    J : MC_MoveJog;
+END_VAR
+BEGIN
+    #P(Axis := "PositioningAxis_1");
+    #R(Axis := "PositioningAxis_1");
+    #J(Axis := "PositioningAxis_1");
+END_FUNCTION_BLOCK
