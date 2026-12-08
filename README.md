@@ -24,17 +24,48 @@ AI agent 技能（skill）：高创（Servotronix）CDHD2S-PN 伺服驱动器的
 
 ## 安装
 
-把整个目录复制到客户端的技能目录，目录名保持 `cdhd2s-pn`：
+技能是一个文件夹：`SKILL.md` 是入口，`references/`、`assets/` 是按需读取的笔记和模板。支持“技能文件夹”的客户端，把整个目录复制进技能目录即可，目录名保持 `cdhd2s-pn`，并且要直接放在技能根目录下（不要再套一层）。
 
 | 客户端 | 位置 |
 |---|---|
 | Kiro（用户级） | `%USERPROFILE%\.kiro\skills\cdhd2s-pn\` |
 | Kiro（工作区级） | `<工作区>\.kiro\skills\cdhd2s-pn\` |
 | Claude Code | `%USERPROFILE%\.claude\skills\cdhd2s-pn\` |
+| WorkBuddy（用户级） | `%USERPROFILE%\.workbuddy\skills\cdhd2s-pn\` |
+| WorkBuddy（项目级） | `<项目>\.workbuddy\skills\cdhd2s-pn\` |
+| DeepSeek Harness（dsh，用户级） | `%USERPROFILE%\.agents\skills\cdhd2s-pn\` |
+| DeepSeek Harness（dsh，项目级） | `<项目>\.agents\skills\cdhd2s-pn\` |
+| 豆包 | 没有文件夹安装方式，见下文 |
 
 ```powershell
+# 示例：装到 Kiro；装到其他客户端时把目标路径换成上表中的位置
 git clone https://github.com/chenbo8848/SKILL-CDHD2S-PN.git "$env:USERPROFILE\.kiro\skills\cdhd2s-pn"
 ```
+
+### WorkBuddy
+
+1. 按上表把整个目录放到 `%USERPROFILE%\.workbuddy\skills\cdhd2s-pn\`（只给某个项目用就放到项目下的 `.workbuddy\skills\`）。WorkBuddy 也会读取共享目录 `%USERPROFILE%\.agents\skills\`，已经给 dsh 装过的话不用再装一次。
+2. 重启 WorkBuddy，在左侧“技能”里能看到 `cdhd2s-pn`。
+3. 也可以把 `SKILL.md` 直接拖进 WorkBuddy 的输入框导入，但这种方式只导入入口文件，`references/` 和 `assets/` 不会一起进来，查不到细节笔记和模板，所以推荐用文件夹方式。
+4. 要让它真正操作 TIA Portal，还需要配置 [tia-mcp](https://github.com/chenbo8848/tia-mcp)：把 `mcpServers` 配置写进 `%USERPROFILE%\.workbuddy\mcp.json`。
+
+### DeepSeek
+
+- DeepSeek 网页版和 App 不支持安装技能。
+- 要用技能，需要 DeepSeek 开源的 Agent 框架 **DeepSeek Harness**（命令行 `dsh`）。它读取的是标准 SKILL.md 格式，本技能不用改：
+  1. 把整个目录放到 `%USERPROFILE%\.agents\skills\cdhd2s-pn\`（只给某个项目用就放到项目下的 `.agents\skills\`）。dsh 只识别技能根目录下的直接子目录，不要多套一层。
+  2. 重启 dsh，在命令面板输入 `/`，技能列表里出现 `cdhd2s-pn` 即安装成功。
+  3. Claude Code 也读取 `%USERPROFILE%\.agents\skills\`，两边可以共用这一份。
+- 要让 dsh 操作 TIA Portal，同样需要另外配置 tia-mcp。
+
+### 豆包
+
+- 豆包没有公开的技能文件夹路径，只能在**豆包电脑版**里手动创建技能，网页版不能可靠地创建。
+  1. 下载并登录豆包电脑版：https://www.doubao.com/download/desktop
+  2. 打开左侧“技能”（部分版本在 头像 → 设置 → 技能中心），点“创建技能”，名称填 `cdhd2s-pn`。
+  3. 把本仓库 `SKILL.md` 的**全部内容**粘贴为技能正文，保存。自定义技能可能需要豆包的付费版本。
+- 限制：豆包只收入口文件，读不到 `references/` 下的笔记和 `assets/` 下的模板。需要细节时，在对话里把对应的 `references/xx_*.md` 作为附件上传。
+- 豆包不能连接本机的 tia-mcp，所以只能用来问答，不能自动建博途工程。
 
 `assets` 下的 `.s7dcl`、`.scl`、`.xml` 和含中文的 `.ps1` 都带 UTF-8 BOM，TIA 导入和 Windows PowerShell 5.1 需要它，编辑时请保留。
 
