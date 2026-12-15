@@ -120,7 +120,9 @@ agent_created: true
 
 ### 报文 105 + 工艺对象方案要点（09 笔记，2026-12-08，编译 0/0 并已下载，电机在线运行未验证）
 - **需求冲突先问**：这个方案没有 SinaPos。用户要显示“SinaPos 的 ActPosition”时，改为在 OB1 用 `LREAL_TO_REAL("PositioningAxis_1".ActualPosition)` 写到 HMI 用的 DB。
-- **报文 111 换 105 只能在界面做**：子模块名 `PZD-12/12` 里的 “/” 让 MCP 定位不到它，删除和转义都失败；空槽也不接受主报文。直接列为用户手动项。
+- **报文 111 自动换 102/105 等主报文（2026-12-15 实测已打通）**：
+  1. 删除旧报文：用数组路径的 `ManageHardwareObject {devicePathJson:["cdhd2s"], itemPathJson:["cdhd2s","PROFIdrive Module_1","SIEMENS telegram 111, PZD-12/12"], action:"deleteItem", dryRun:false}`（数组路径保留名称中的 `/`），`verifiedAbsent:true`。
+  2. 插入新报文：用 `InvokeObject {objectKind:"DeviceItem", objectPath:"cdhd2s/cdhd2s/PROFIdrive Module_1", methodName:"PlugNew", args:["GSD:GSDML-V2.35-SERVOTRONIX-CDHD2S-20260124.XML/SM/ID_PROFIdrive_ST102","SIEMENS telegram 102, PZD-6/10",1], allowWrite:true}`（换 105 改为 `ID_PROFIdrive_ST105`）。注意不要用 `PlugDeviceItem` 传 GSD 标识符（可能触发全目录搜索卡超时）；`InvokeObject` 返回对象序列化会报 cycle 错误，属于无害报错，实际已插好，随后用 `GetDeviceItemTree` / `ReadDeviceAddressing` 读回确认即可。
 - **IRT**：用户换成 105 后读回已是 IRT、同步从站、1 ms，硬件编译 0/0。是否由 TIA 自动设置未确认。1200 G2 不支持 `HighPerformanceActive`，也没有写 RtClass、SyncRole 的工具。
 - **TO 版本**：S7-1200 G2 V4.1 用 `TO_PositioningAxis` **9.0**，MC 指令也是 9.0。create 前先保存，版本不对会让 TIA 退出。
 - **TO 参数**：`_Properties.MotionType`=1 为旋转（单位自动变成 1005=°），`Sensor[1].Type`=1 为绝对值，`Sensor[1].Parameter.StepsPerRevolution`、`FineResolutionXist1/2`、`DeterminableRevolutions`。读单个参数时带 `parameter`，否则返回 32000 字符。
@@ -129,7 +131,7 @@ agent_created: true
 
 ### 工程流程通用要点（08、09 笔记）
 - **让用户改工程前**：`SaveProject` → `CloseProject` → `Disconnect` 依次调用，不要并行。用户改完后，`Connect` 再 `OpenProject {path}`。
-- **手动项一次交给用户**：换报文、HMI 起始画面、按钮事件、按下高亮、分配设备名称、HMI 下载。
+- **手动项一次交给用户**：Basic 面板的起始画面、按钮事件、按下高亮、HMI 下载；Unified 面板的取消勾选“激活加密传送”；以及首次配置驱动时的分配设备名称（若驱动已有同名则可跳过）。主报文更换（111→102/105）已可全自动完成。
 - **下载**：CPU 已有系统数据时传 `promptAnswersJson:{"OverwriteSystemData":"Overwrite"}`（需用户授权覆盖）。下载后能 ping 通驱动 IP，说明设备名称分配正确。
 - **省 token**：不要调用 `SearchInstalledGsdDevices`；`AddGsdDeviceWithProbe` 用完整 GSD 文件名 `GSDML-V2.35-SERVOTRONIX-CDHD2S-20260124` 作关键字，只看开头的 `"Ok":true`；硬件和软件一起编译用 `CompileDevice`；查签名用 `FindTools(limit=1)`，少用 `GetToolUsage`。
 - **本机 PowerShell**：运行 .ps1 用 `powershell -NoProfile -ExecutionPolicy Bypass -File`；含中文的 .ps1 要带 BOM；输出被回显淹没时写到文件再读；ping 用 `cmd /c "ping … > file"`。
@@ -140,9 +142,9 @@ agent_created: true
 - **变量**：`EnsureUnifiedHmiTag` 同时传 `plcTag`、`address`（DB10 绝对地址）、`connectionName:"HMI_连接_1"`。
 - **画面**：`EnsureUnifiedHmiScreen`（1280×800，第一个画面自动成为起始画面）→ `EnsureUnifiedHmiScreenItem` 建控件 → `ApplyUnifiedHmiScreenDesignJson` 批量写文字 → `BindUnifiedHmiTagDynamization` 绑 IO 域 `ProcessValue`。
 - **按钮事件可以用工具做**：`SetUnifiedHmiButtonEventScriptCode`，事件 `Tapped`（单击）、`Down`（按下）、`Up`（松开）。脚本用 `Tags("x").Write(true/false)`，取反用 `let t=Tags("x"); t.Write(t.Read()?false:true);`。**不要用 `HMIRuntime.Tags.SysFct.SetBit/ResetBit/InvertBit`**，编译报错。写完必须编译检查。
-- **按下高亮不要用 `ManageUnifiedDynamization` 建 Tag 映射表**，会让 TIA 崩溃；交给用户在界面配“背景色 → 动态化 → 变量”。
+- **按下高亮不要用 `ManageUnifiedDynamization` 建 Tag 映射表**（会让 TIA 崩溃）。**替代方案（2026-12-15 实测编译 0 脚本错误）**：直接在按钮的 `Tapped` / `Down` / `Up` 事件脚本里改 `item.BackColor = 0xFF00C853`（高亮绿）/ `0xFFE0E0E0`（恢复灰）；如仍需 Tag 绑定外观动画再交用户在界面配。
 - **每类 HMI 修改后立刻 `SaveProject`**。崩溃后 `Disconnect` → `Connect` → `OpenProject` 即可恢复。
-- **运行系统密码错误**：HMI 编译固定报 2 个密码错误时，在触摸屏设备配置里**取消勾选“激活加密传送”**即可，不用设密码（用户实测）。目前只能在界面改，新建 Unified 工程时列为手动项。
+- **运行系统密码错误**：HMI 编译固定报 2 个密码错误时，在触摸屏设备配置里**取消勾选“激活加密传送”**即可，不用设密码（用户实测）。2026-12-15 实测 `DumpDeviceAttributes(HMI_1)` 无加密/传送相关属性、`UpdateUnifiedRuntimeSettings` 仅支持 `StartScreen`/`ScreenResolution`，确认此项仍需在界面改，新建 Unified 工程时列为手动项。
 - 驱动器若已有同名设备名称（之前分配过 `cdhd2s`），可以不重新分配；下载后 ping 通驱动即可确认。
 
 ### HMI 要点（07 笔记）
